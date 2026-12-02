@@ -12,6 +12,8 @@
 
     <form action="processa_produto.php" method="POST">
 
+        <input type="hidden" name="id_produto">
+
         <label for="nome"> Nome do Produto</label>
         <input type="text" name="nome">
 
@@ -28,12 +30,31 @@
         <input type="number" name="id_fornecedor">
 
         <button type="submit">Cadastrar Produto</button>
+        <button type="button" id="limpar">Novo / Limpar</button>
     </form>
 
     <div id="resultado"></div>
 
+    <h2>Produtos Cadastrados</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Codigo</th>
+                <th>Nome</th>
+                <th>Descricao</th>
+                <th>Preco</th>
+                <th>Quantidade em Estoque</th>
+                <th>Fornecedor</th>
+                <th>Acoes</th>
+            </tr>
+        </thead>
+        <tbody id="lista_produtos"></tbody>
+    </table>
+
     <script src="js/formularios.js"></script>
     <script src="js/sessao.js"></script>
+    <script src="js/produtos.js"></script>
 </body>
 
 </html>

@@ -1,6 +1,9 @@
 <?php
 require_once "auth.php";
 
+$id_produto = $_POST['id_produto'] ?? "";
+$id_produto = trim($id_produto);
+
 $nome = $_POST['nome'] ?? "";
 $nome = trim($nome);
 
@@ -17,7 +20,7 @@ $id_fornecedor = $_POST['id_fornecedor'] ?? "";
 $id_fornecedor = trim($id_fornecedor);
 
 if (
-    $nome == "" || 
+    $nome == "" ||
     $descricao == "" ||
     !is_numeric($preco) ||
     $preco <= 0 ||
@@ -30,7 +33,6 @@ if (
 
 } else {
 
-    // O produto so pode ser ligado a um fornecedor que existe
     $comando = $conexao->prepare(
         "SELECT id_fornecedor FROM fornecedores WHERE id_fornecedor = :id"
     );
@@ -38,6 +40,30 @@ if (
 
     if (!$comando->fetch()) {
         responder(false, "Fornecedor nao encontrado.");
+    }
+
+    if ($id_produto != "") {
+        $comando = $conexao->prepare("SELECT id_produto FROM produtos WHERE id_produto = :id");
+        $comando->execute(['id' => $id_produto]);
+
+        if (!$comando->fetch()) {
+            responder(false, "Produto nao encontrado.");
+        }
+
+        $sql = "UPDATE produtos SET nome = :nome, descricao = :descricao, preco = :preco, quantidade_estoque = :quantidade_estoque, id_fornecedor = :id_fornecedor
+        WHERE id_produto = :id_produto";
+
+        $comando = $conexao->prepare($sql);
+
+        $comando->bindParam(':nome', $nome);
+        $comando->bindParam(':descricao', $descricao);
+        $comando->bindParam(':preco', $preco);
+        $comando->bindParam(':quantidade_estoque', $quantidade_estoque);
+        $comando->bindParam(':id_fornecedor', $id_fornecedor);
+        $comando->bindParam(':id_produto', $id_produto);
+
+        $comando->execute();
+        responder(true, "Produto alterado com sucesso!");
     }
 
     $sql = "INSERT INTO produtos
@@ -55,7 +81,6 @@ if (
 
     $comando->execute();
 
-   // Logica adicional: valor total do produto em estoque
    $valor_total = number_format($preco * $quantidade_estoque, 2, ",", ".");
 
    responder(true, "Produto cadastrado com sucesso! Codigo: " . $conexao->lastInsertId()

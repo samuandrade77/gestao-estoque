@@ -1,4 +1,3 @@
-// Usado nas paginas protegidas: confere no servidor se existe usuario logado.
 (async function () {
     const resposta = await requisitar("verifica_sessao.php");
     const area = document.getElementById("usuario_logado");

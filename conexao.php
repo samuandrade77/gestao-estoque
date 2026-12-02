@@ -4,7 +4,6 @@ require_once "resposta.php";
 $dsn=
 "mysql:host=localhost;port=3306;dbname=gerenciamento_estoque;charset=utf8mb4";
 
-// Usuario criado pelo proprio script banco/gerenciamento_estoque.sql
 $usuario = "estoque_app";
 $senha = "Estoque@123";
 

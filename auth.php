@@ -1,5 +1,4 @@
 <?php
-// Incluido no inicio de todo PHP protegido: so continua se houver usuario na sessao.
 require_once "resposta.php";
 require_once "conexao.php";
 
@@ -9,7 +8,6 @@ if (!isset($_SESSION['usuario'])) {
     responder(false, "Faca o login para acessar o sistema.", [], 401);
 }
 
-// Confere no banco se o usuario da sessao continua cadastrado
 $consulta = $conexao->prepare(
     "SELECT id_usuario, nome, perfil FROM usuarios WHERE id_usuario = :id"
 );

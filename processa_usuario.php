@@ -1,5 +1,4 @@
 <?php
-// Cadastra (sem codigo) ou altera (com codigo) um usuario
 require_once "auth.php";
 
 $id_usuario = trim($_POST['id_usuario'] ?? "");
@@ -33,7 +32,6 @@ if ($senha !== $confirmar_senha) {
     responder(false, "As senhas nao conferem.");
 }
 
-// Nao permite dois usuarios com o mesmo email
 $comando = $conexao->prepare(
     "SELECT id_usuario FROM usuarios WHERE email = :email AND id_usuario <> :id"
 );
@@ -58,7 +56,6 @@ if ($novo) {
         responder(false, "Usuario nao encontrado.");
     }
 
-    // Na alteracao, senha em branco mantem a senha atual
     $troca_senha = "";
     if ($senha != "") {
         $troca_senha = ", senha = :senha";

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <a href="inicio.html">Voltar ao Inicio</a>
+
+    <form action="processa_pedido.php" method="POST">
+
+        <input type="hidden" name="id_pedido">
+
+        <label for="id_cliente">Codigo do Cliente</label>
+        <input type="number" name="id_cliente">
+
+        <label for="data_pedido">Data do Pedido</label>
+        <input type="date" name="data_pedido">
+
+        <div id="itens">
+            <div class="item">
+                <label>Codigo do Produto</label>
+                <input type="number" name="id_produto[]">
+
+                <label>Quantidade</label>
+                <input type="number" name="quantidade[]">
+
+                <label>Preco Unitario</label>
+                <input type="number" name="preco_unitario[]" step="0.01">
+
+                <button type="button" class="remover">Remover Produto</button>
+            </div>
+        </div>
+
+        <button type="button" id="adicionar">Adicionar Produto</button>
+
+        <button type="submit">Salvar Pedido</button>
+        <button type="button" id="limpar">Novo / Limpar</button>
+    </form>
+
+    <div id="resultado"></div>
+
+    <h2>Pedidos Cadastrados</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Codigo</th>
+                <th>Cliente</th>
+                <th>Data</th>
+                <th>Situacao</th>
+                <th>Produtos</th>
+                <th>Total</th>
+                <th>Acoes</th>
+            </tr>
+        </thead>
+        <tbody id="lista_pedidos"></tbody>
+    </table>
+
+    <script src="js/formularios.js"></script>
+    <script src="js/sessao.js"></script>
+    <script src="js/pedidos.js"></script>
+</body>
+
+</html>

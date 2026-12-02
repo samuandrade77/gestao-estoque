@@ -20,7 +20,7 @@ $quantidade_estoque = $_GET['quantidade_estoque'] ?? "";
 $quantidade_estoque = trim($quantidade_estoque);
 
 if(
-    $id_produto == "" && 
+    $id_produto == "" &&
     $descricao == "" &&
     $nome == "" &&
     $id_fornecedor == "" &&

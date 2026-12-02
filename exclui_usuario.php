@@ -14,7 +14,7 @@ try {
     $comando = $conexao->prepare("DELETE FROM usuarios WHERE id_usuario = :id");
     $comando->execute(['id' => $id_usuario]);
 } catch (PDOException $erro) {
-    // 23000 = o registro esta ligado a outra tabela (chave estrangeira)
+
     if ($erro->getCode() == "23000") {
         responder(false, "Esse usuario possui pedidos ou movimentacoes e nao pode ser excluido.");
     }

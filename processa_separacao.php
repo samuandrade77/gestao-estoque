@@ -28,7 +28,7 @@ if(
 }elseif($data > date('Y-m-d')){
   responder(false, "A data da separacao nao pode ser futura.");
 }else{
-  // Transacao: ou grava tudo ou nao grava nada
+
   $conexao->beginTransaction();
 
   $sql = "SELECT
@@ -69,7 +69,7 @@ if (!$item) {
     } elseif ($quantidade_separada > $item['quantidade_estoque']) {
         responder(false, "Estoque insuficiente.");
     } else {
-        // 1) Atualiza a quantidade separada do item
+
         $comando = $conexao->prepare(
             "UPDATE itens_pedido
              SET quantidade_separada = quantidade_separada + :quantidade
@@ -80,7 +80,6 @@ if (!$item) {
             'id_item' => $item['id_item']
         ]);
 
-        // 2) Baixa o estoque do produto
         $comando = $conexao->prepare(
             "UPDATE produtos
              SET quantidade_estoque = quantidade_estoque - :quantidade
@@ -91,7 +90,6 @@ if (!$item) {
             'id_produto' => $codigo_produto
         ]);
 
-        // 3) Registra a saida, com o usuario guardado na sessao
         $comando = $conexao->prepare(
             "INSERT INTO movimentacoes_estoque
              (id_produto, id_usuario, id_pedido, tipo, quantidade, data_movimentacao, observacao)
@@ -107,7 +105,6 @@ if (!$item) {
             'observacao' => $observacao
         ]);
 
-        // 4) Atualiza a situacao do pedido
         $comando = $conexao->prepare(
             "SELECT COUNT(*) FROM itens_pedido
              WHERE id_pedido = :id_pedido
