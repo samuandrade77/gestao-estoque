@@ -1,7 +1,6 @@
 <?php
 date_default_timezone_set('America/Sao_Paulo');
 
-// Todas as respostas do servidor saem em JSON. O HTML fica somente nos arquivos .html.
 function responder($sucesso, $mensagem, $dados = [], $codigo = 200)
 {
     http_response_code($codigo);
@@ -13,7 +12,6 @@ function responder($sucesso, $mensagem, $dados = [], $codigo = 200)
     exit;
 }
 
-// Qualquer erro inesperado tambem volta em JSON
 set_exception_handler(function ($erro) {
     error_log($erro->getMessage());
     responder(false, "Erro interno no servidor.", [], 500);

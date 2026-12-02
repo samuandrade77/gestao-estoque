@@ -63,7 +63,7 @@ situacao VARCHAR(20) NOT NULL,
 CONSTRAINT chk_pedidos_situacao
   CHECK (situacao IN ('Pendente', 'Em separação', 'Concluído', 'Cancelado'))
 );
-        
+
 DESCRIBE pedidos;
 SHOW CREATE TABLE pedidos;
 
@@ -111,18 +111,11 @@ SHOW CREATE TABLE movimentacoes_estoque;
 
 SHOW TABLES;
 
--- =========================================================
--- Usuario do banco usado pela aplicacao (ver conexao.php)
--- =========================================================
 CREATE USER IF NOT EXISTS 'estoque_app'@'localhost' IDENTIFIED BY 'Estoque@123';
 CREATE USER IF NOT EXISTS 'estoque_app'@'127.0.0.1' IDENTIFIED BY 'Estoque@123';
 GRANT SELECT, INSERT, UPDATE, DELETE ON gerenciamento_estoque.* TO 'estoque_app'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE ON gerenciamento_estoque.* TO 'estoque_app'@'127.0.0.1';
 
--- =========================================================
--- Dados iniciais
--- Login do sistema: admin@estoque.com  /  senha: admin123
--- =========================================================
 INSERT IGNORE INTO usuarios (nome, email, senha, perfil) VALUES
 ('Administrador', 'admin@estoque.com', '$2y$10$iuCJMt83UoijPIfMkD5eyeoWjYmwX4rr1HKOJFwL7jkxRZDEup8Dq', 'Administrador');
 SET @admin = (SELECT id_usuario FROM usuarios WHERE email = 'admin@estoque.com');

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <a href="inicio.html">Voltar ao Inicio</a>
+
+    <form action="processa_cliente.php" method="POST">
+
+        <input type="hidden" name="id_cliente">
+
+        <label for="nome_cliente">Nome do Cliente</label>
+        <input type="text" name="nome_cliente">
+
+        <label for="telefone_cliente">Telefone do Cliente</label>
+        <input type="number" name="telefone_cliente">
+
+        <label for="email_cliente">Email do Cliente</label>
+        <input type="text" name="email_cliente">
+
+        <label for="confirmar_email">Confirmar Email do Cliente</label>
+        <input type="text" name="confirmar_email">
+
+        <label for="endereco_cliente">Endereco do Cliente</label>
+        <input type="text" name="endereco_cliente">
+
+        <button type="submit">Cadastrar Cliente</button>
+        <button type="button" id="limpar">Novo / Limpar</button>
+    </form>
+
+    <div id="resultado"></div>
+
+    <h2>Clientes Cadastrados</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Codigo</th>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Email</th>
+                <th>Endereco</th>
+                <th>Acoes</th>
+            </tr>
+        </thead>
+        <tbody id="lista_clientes"></tbody>
+    </table>
+
+    <script src="js/formularios.js"></script>
+    <script src="js/sessao.js"></script>
+    <script src="js/clientes.js"></script>
+</body>
+
+</html>

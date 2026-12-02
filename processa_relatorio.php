@@ -16,7 +16,6 @@ $codigo_fornecedor = trim($codigo_fornecedor);
 $tipo_movimentacao = $_GET['tipo_movimentacao'] ?? "";
 $tipo_movimentacao = trim($tipo_movimentacao);
 
-
 if ( $data_inicio =="" || $data_final =="") {
    responder(false, "Informe as datas.");
 }elseif($data_inicio > $data_final) {
@@ -54,7 +53,7 @@ if ( $data_inicio =="" || $data_final =="") {
 
     if ($tipo_movimentacao != "") {
         $filtros[] = "m.tipo = :tipo_movimentacao";
-        // No banco o valor e gravado com acento
+
         $parametros['tipo_movimentacao'] =
             $tipo_movimentacao == "Saida" ? "Saída" : $tipo_movimentacao;
     }

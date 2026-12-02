@@ -1,4 +1,3 @@
-// Parte de consulta, alteracao e exclusao do CRUD de usuarios
 const formulario = document.querySelector("form");
 const tabela = document.getElementById("lista_usuarios");
 

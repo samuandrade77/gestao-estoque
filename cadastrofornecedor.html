@@ -12,6 +12,8 @@
 
     <form action="processa_fornecedor.php" method="POST">
 
+        <input type="hidden" name="id_fornecedor">
+
         <label for="nome_fornecedor">Nome do Fornecedor</label>
         <input type="text" name="nome_fornecedor">
 
@@ -28,12 +30,31 @@
         <input type="number" name="telefone_fornecedor">
 
         <button type="submit">Cadastrar Fornecedor</button>
+        <button type="button" id="limpar">Novo / Limpar</button>
 
     </form>
     <div id="resultado"></div>
 
+    <h2>Fornecedores Cadastrados</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Codigo</th>
+                <th>Nome</th>
+                <th>CNPJ</th>
+                <th>Endereco</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th>Acoes</th>
+            </tr>
+        </thead>
+        <tbody id="lista_fornecedores"></tbody>
+    </table>
+
     <script src="js/formularios.js"></script>
     <script src="js/sessao.js"></script>
+    <script src="js/fornecedores.js"></script>
 </body>
 
 </html>
